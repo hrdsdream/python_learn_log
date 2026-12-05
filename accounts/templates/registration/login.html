@@ -1,0 +1,34 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+<!--
+1.加载 bootstrap5 模板标签
+2.不是继承了 base 吗，base 里面不是有吗，
+  为什么还要重新加载 bootstrap 模版标签
+-->
+
+{% block page_header %}
+  <h2>Log in to your account.</h2>
+{% endblock page_header %}
+<!--指出这个⻚⾯是做什么的-->
+
+<!--
+我们从这个模板中删除了代码块  if form.errors
+因为 django-bootstrap5 会⾃动管理表单错误。
+-->
+
+{% block content %}
+  <form action="{% url 'accounts:login' %}" method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+
+    <!--
+    模板标签  bootstrap_form  将
+    Bootstrap 样式规则应⽤于各个表单元素
+    -->
+    {% bootstrap_button "Log in" button_type="submit" %}
+      <!--
+    使⽤标签  bootstrap_button ，通过实参将
+    按钮类型指定为提交按钮，并将标签指定为 Log in
+    -->
+  </form>
+{% endblock content %}

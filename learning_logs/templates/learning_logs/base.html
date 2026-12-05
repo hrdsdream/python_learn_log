@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 将文件声明为使用英语 -->
+<!-- HTML文件包含里两个部分：头部（head） 和 主体（body） -->
+{# 头部不包含任何页面内容，只向浏览器提供正确显示页面所需的信息 #}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learning Log</title>
+    {# 这个设置使标题栏会显示这个项目的名称 #}
+
+    {% load django_bootstrap5 %}
+    {# 加载模版标签集 #}
+    {% bootstrap_css %}
+    {# 加载实现Bootstrap样式所需的所有CSS文件 #}
+    {% bootstrap_javascript %}
+    {# 启用我们在页面中使用的所有交互行为 #}
+</head>
+
+<body>
+<nav class="navbar navbar-expand-md navbar-light bg-light mb-4 border">
+<!--
+1.定义页面顶部的导航栏,后面的属性都是选择器:决定样式规则应用于页面上的哪些元素
+2.navbar-light bg-light 使用浅色作为导航栏的背景
+3.mb-4 border 中的 mb 表示下边距,使导航栏和页面其他部分之间有一些空白区域; border 则是在背景外围添加很细的边框,将导航栏和其他部分分隔开
+-->
+  <div class="container-fluid">
+  <!--
+  1.外层标签的定义的样式规则会影响内层所有元素
+  2.这个 div 定义了一个大小可以调整的容器,用于放置导航栏
+  3.div 是 division(分区) 的缩写,在创建⽹⻚时，会将其分成多个区域，并指定要应⽤于各个区域的样式和⾏为规则。
+  -->
+    <a class="navbar-brand" href="{% url 'learning_logs:index' %}">
+      Learning Log
+    </a>
+    <!--  选择器 navbar-brand 设置这个链接的样式，使其⽐其他链接更显眼。这也是凸显⽹站品牌的⼀种⽅式  -->
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!--
+    定义⼀个按钮，它将在浏览器窗⼝太窄、⽆法⽔平显⽰整个导航栏时
+    显⽰出来（⻅❸）。如果⽤户单击这个按钮，将出现⼀个下拉列表，
+    其中包含所有的导航元素。在⽤户缩⼩浏览器窗⼝或在屏幕较⼩的设备上
+    显⽰⽹站时，collapse 会让导航栏折叠起来。
+    -->
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <!--
+    开启导航栏的⼀个新区域，定义导航栏的可折叠部
+    分（是否折叠取决于浏览器窗⼝的⼤⼩）。
+    -->
+      <ul class="navbar-nav me-auto mb-2 mb-md-0">
+      <!--
+      Bootstrap 将导航元素定义为⽆序列表项，
+      但使⽤的样式规则让它们⼀点⼉也不像列表。
+      -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'learning_logs:topics' %}">
+            Topics
+          </a>
+        </li>
+      </ul> <!-- 定义导航栏左侧链接的代码到此结束-->
+
+      <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+      <!--
+      定义另一组链接；ms-auto 表示自动左边距，（margin-start
+      automatic 的缩写）
+      根据导航栏的其他元素设置左边距，使这组链接位于导航栏右侧。
+      -->
+        {% if user.is_authenticated %}
+        <!-- 根据用户是否已登录显示相应消息。 -->
+        <li class="nav-item">
+          <span class="navbar-text me-2">Hello, {{ user.username }}.</span>
+          <!--
+          使用 span 设置已登录用户名文本样式；span ⽤于设置
+          区域内⼀系列⽂本或元素的样式。但不创建区域，div 会创建区域。
+          -->
+        </li>
+        {% else %}
+        <!-- 用户未登录时，显示注册新账户链接和登录链接。 -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:login' %}">Log in</a>
+        </li>
+        {% endif %}
+      </ul> <!-- 与账户相关的链接到此结束 -->
+
+      {% if user.is_authenticated %}
+        <form action="{% url 'accounts:logout' %}" method='post'>
+          {% csrf_token %}
+          <button name='submit' class="btn btn-outline-secondary btn-sm">Log out</button>
+          <!--
+          在 <button> 元素中添加了⼤量的
+          Bootstrap 样式设置类，以设置注销按钮的 Bootstrap 样式
+          -->
+        </form>
+        {% endif %}
+
+    </div> <!-- 定义导航栏可折叠部分的代码到此结束-->
+  </div> <!-- 定义导航栏容器的代码到此结束 -->
+</nav> <!-- 定义导航栏的代码到此结束 -->
+
+
+<!--定义了一个名为 content 的块，
+其中包含的内容，可以在子模板中给出-->
+<main class="container">
+<!--
+1. main 标签⽤于定义⻚⾯主体的最重要的部分。
+2. container 是⼀种对⻚⾯元素进⾏编组的简单⽅式，意思是把main这个标签分组吗？
+-->
+  <div class="pb-2 mb-2 border-bottom">
+    {% block page_header %}{% endblock page_header %}
+  </div>
+  <!--
+  1.在大多数页面中将使用上面标签中定义的快来指定标题。为了突出标题，
+    设置内边距。内边距（padding）指的是元素内容和边框之间的距离。
+    选择器 pb-2 是一个 Bootstrap 指令，将元素的下内边距设置为恰当的值。
+  2.外边距（margin）指的是元素的边框与其他元素之间的距离。
+    选择器 mb-2 将这个 div 的下外边距设置为恰当的值。
+  3.我们只想添加下边框，因此使用选择器 border-bottom，
+  4.总体效果：在 page_header 块的下面添加较细的边框。
+  -->
+  <div>
+    {% block content %}{% endblock content %}
+  </div>
+</main>
+
+</body>
+</html>

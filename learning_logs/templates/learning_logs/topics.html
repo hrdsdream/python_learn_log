@@ -1,0 +1,27 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <h1>Topics</h1>
+{% endblock page_header %}
+
+{% block content %}
+  <ul class="list-group border-bottom pb-2 mb-4">
+  <!--
+  1.用 Bootstrap 的列表组 渲染 列表
+  2.给列表设置下边框，下内边距，下外边距
+  3.我尝试着将 mb 后面的数字改成别的，大于 6 之后好像就又会变小，这是
+    为什么？
+  -->
+    {% for topic in topics %}
+      <li class="list-group-item border-0">
+      <!-- 删除列表项的边框 -->
+        <a href="{% url 'learning_logs:topic' topic.id %}">
+          {{ topic.text }}</a>
+      </li>
+    {% empty %}
+      <li class="list-group-item border-0">No topics have been added yet.</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'learning_logs:new_topic' %}">Add a new topic</a>
+{% endblock content %}

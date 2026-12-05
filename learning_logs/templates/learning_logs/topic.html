@@ -1,0 +1,37 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <h1>{{ topic.text }}</h1>
+{% endblock page_header %}
+
+{% block content %}
+  <p>
+    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+  </p>
+
+  {% for entry in entries %}
+    <div class="card mb-3">
+      <!--
+      1.包含时间戳和编辑链接的标题
+      2.而且放弃了用列表的方式显示 内容的方式，
+        改用带选择器 card 的 div 标签；
+        这个标签有两个嵌套元素，一个用来显示时间 和 修改点击链接
+        另一个用来显示条目的内容
+      -->
+      <h4 class="card-header">
+        {{ entry.date_added|date:'M d, Y H:i' }}
+        <small>
+          <a href="{% url 'learning_logs:edit_entry' entry.id %}">edit entry</a>
+        </small>
+        <!--
+        让链接看着比时间戳小一点
+        -->
+      </h4>
+      <!-- 包含条目文本的正文 -->
+      <div class="card-body">{{ entry.text|linebreaks }}</div>
+    </div>
+  {% empty %}
+    <p>There are no entries for this topic yet.</p>
+    <!-- p是简单段落标签 -->
+  {% endfor %}
+{% endblock content %}
